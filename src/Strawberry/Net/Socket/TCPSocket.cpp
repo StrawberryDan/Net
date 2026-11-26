@@ -116,7 +116,7 @@ namespace Strawberry::Net::Socket
 		};
 
 		int pollResult = SOCKET_POLL_FUNCTION(fds, 1, 0);
-		if (pollResult <= 0)
+		if (pollResult < 0)
 		{
 			Core::Logging::Error("Error when polling TCP socket! Error code: {}", API::GetError());
 			return false;
