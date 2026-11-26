@@ -5,6 +5,7 @@ namespace Strawberry::Net::Websocket
 {
     Core::Result<WSClient, Error> WSClient::Connect(const Endpoint& endpoint, const std::string& resource)
     {
+		Core::Logging::Info("Opening WebSocket connection to {}, resource [{}]", endpoint.ToString(), resource);
         HTTP::HTTPClient handshaker(endpoint);
         HTTP::Request    upgradeRequest(HTTP::Verb::GET, resource);
         upgradeRequest.GetHeader().Add("Host", endpoint.GetHostname().Value());
@@ -32,6 +33,7 @@ namespace Strawberry::Net::Websocket
 
     Core::Result<WSSClient, Error> WSSClient::Connect(const Endpoint& endpoint, const std::string& resource)
     {
+		Core::Logging::Info("Opening Secure WebSocket connection to {}, resource [{}]", endpoint.ToString(), resource);
         HTTP::HTTPSClient handshaker(endpoint);
         HTTP::Request     upgradeRequest(HTTP::Verb::GET, resource);
         upgradeRequest.GetHeader().Add("Host", endpoint.GetHostname().Value());

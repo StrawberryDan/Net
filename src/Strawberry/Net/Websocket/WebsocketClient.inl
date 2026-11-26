@@ -33,6 +33,7 @@ namespace Strawberry::Net::Websocket
     template<typename S>
     Core::Result<void, Error> WebsocketClientBase<S>::SendMessage(const Message& message)
     {
+		Core::Logging::Trace("Sending Websocket Message Opcode {}", message.GetOpcode());
         return TransmitFrame(message);
     }
 
@@ -228,10 +229,12 @@ namespace Strawberry::Net::Websocket
             auto opcodeIn = GetOpcodeFromByte(*byte & 0b00001111);
             if (opcodeIn)
             {
+				Core::Logging::Trace("Received websocket fragment with opcode: {}", opcodeIn.Value());
                 opcode = opcodeIn.Unwrap();
             }
             else
             {
+				Core::Logging::Error("Received invalid opcode when attempting to receive websocket fragment!");
                 Core::DebugBreak();
                 Disconnect(1002);
                 return ErrorProtocolError {};
@@ -287,6 +290,7 @@ namespace Strawberry::Net::Websocket
     template<typename S>
     void WebsocketClientBase<S>::Disconnect(int code)
     {
+		Core::Logging::Info("Disconnecting websocket {} reason {}", GetEndpoint().ToString(), code);
         Core::Assert(mSocket.HasValue());
 
         auto                        endianCode = Core::ToBigEndian<uint16_t>(code);

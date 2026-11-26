@@ -7,6 +7,7 @@
 #include <vector>
 
 
+#include "Strawberry/Core/Markers.hpp"
 #include "Strawberry/Core/Types/Result.hpp"
 #include "nlohmann/json.hpp"
 
@@ -60,4 +61,18 @@ namespace Strawberry::Net::Websocket
         Ping,
         Pong,
     };
+
+	inline auto format_as(Message::Opcode x) noexcept
+	{
+		switch (x)
+		{
+		case Message::Opcode::Continuation: return "Continuation";
+		case Message::Opcode::Text: return "Text";
+		case Message::Opcode::Binary: return "Binary";
+		case Message::Opcode::Close: return "Close";
+		case Message::Opcode::Ping: return "Ping";
+		case Message::Opcode::Pong: return "Pong";
+		default: Core::Unreachable();
+		}
+	}
 } // namespace Strawberry::Net::Websocket

@@ -27,6 +27,7 @@ namespace Strawberry::Net::HTTP
 											 request.GetVerb().ToString(),
 											 request.GetURI(),
 											 request.GetVersion().ToString());
+		Core::Logging::Trace("Sending http request to {} with header {}", mSocket.GetEndpoint().ToString(), headerLine);
 		bytes.Write({headerLine.data(), headerLine.length()}).Unwrap();
 		for (const auto& [key, values]: *request.GetHeader())
 		{
@@ -72,6 +73,7 @@ namespace Strawberry::Net::HTTP
 			statusText = matchResults[3];
 
 		Response response(*Version::Parse(version), std::stoi(status), statusText);
+		Core::Logging::Trace("Received HTTP Response {} {} {}", version, status, statusText);
 
 		while (true)
 		{
